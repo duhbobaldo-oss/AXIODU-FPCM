@@ -1,0 +1,28 @@
+name: FPCM checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -B -m unittest discover -s core -q
+      - name: Bilingual replay
+        run: python -B examples/replay.py
+      - name: Verify Windows installation layout
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP fpcm-skills
+          ./install.ps1 -SkillsRoot "$root"
+          python -B "$root/axiodu-fpcm-core/engine.py" examples/knowledge.json --classify-direct
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,1 @@
+Synthetic board-game workshop. D1: all event signage printers are unavailable and the opening requires a readable schedule. S1: supply boxes lack labels and the opening requires readable box labels. Both are high priority. The workshop opens on time only if both requirements are met.

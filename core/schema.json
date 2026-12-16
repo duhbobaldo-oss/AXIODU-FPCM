@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AXIODU FPCM final analysis input",
+  "description": "The engine enforces ID uniqueness after trimming and equality between coverage keys and requirement strings. Option IDs are unique within their own list.",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "$ref": "#/$defs/text"
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/problem"
+      }
+    }
+  },
+  "required": [
+    "scope",
+    "problems"
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "level": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unknown"
+      ]
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence": {
+          "$ref": "#/$defs/text"
+        },
+        "feasibility": {
+          "enum": [
+            "possible",
+            "impossible",
+            "unknown"
+          ]
+        },
+        "risk": {
+          "$ref": "#/$defs/level"
+        },
+        "coverage": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "enum": [
+              "met",
+              "unmet",
+              "unknown"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "evidence",
+        "feasibility",
+        "risk",
+        "coverage"
+      ]
+    },
+    "dilemma": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "priority": {
+          "$ref": "#/$defs/level"
+        },
+        "evidence": {
+          "$ref": "#/$defs/text"
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        }
+      },
+      "required": [
+        "description",
+        "priority",
+        "evidence",
+        "alternatives"
+      ]
+    },
+    "problem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence": {
+          "$ref": "#/$defs/text"
+        },
+        "priority": {
+          "$ref": "#/$defs/level"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Unique after trimming. Coverage keys must match original requirement strings exactly."
+        },
+        "solutions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "direct_search_exhausted": {
+          "type": "boolean"
+        },
+        "exhaustion_evidence": {
+          "type": "string"
+        },
+        "dilemma": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/dilemma"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "evidence",
+        "priority",
+        "requirements",
+        "solutions",
+        "direct_search_exhausted"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "direct_search_exhausted": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "exhaustion_evidence"
+            ],
+            "properties": {
+              "exhaustion_evidence": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "direct_search_exhausted": {
+                "const": true
+              },
+              "solutions": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "feasibility": {
+                          "const": "impossible"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "coverage": {
+                          "not": {
+                            "additionalProperties": {
+                              "not": {
+                                "const": "unmet"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "dilemma"
+            ],
+            "properties": {
+              "dilemma": {
+                "$ref": "#/$defs/dilemma"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
