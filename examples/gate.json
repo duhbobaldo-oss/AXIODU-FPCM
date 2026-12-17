@@ -1,0 +1,12 @@
+{
+  "protocol": "axiodu-fpcm/v0.4.0",
+  "knowledge_sha256": "0fab4cb6c283237a1f2c886579e63ab2e851374ebc523f5aa11229d7f4e9bda1",
+  "routes": {
+    "P-01": "dilemma",
+    "P-DEMO": "dilemma"
+  },
+  "dilemma_candidates": [
+    "P-01",
+    "P-DEMO"
+  ]
+}

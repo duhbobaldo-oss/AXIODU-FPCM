@@ -1,0 +1,237 @@
+{
+  "scope": "مثال افتراضي مستمد من مثال الكهرباء الذي طرحه فريق التمرين، وليس تقييمًا فعليًا لأي منزل أو لجدوى شراء أجهزة محددة.",
+  "problems": [
+    {
+      "id": "P-01",
+      "description": "ارتفاع فواتير الكهرباء",
+      "evidence": "مثال فريق التمرين في المحادثة؛ لا توجد بيانات لتحديد درجة الأهمية.",
+      "priority": "unknown",
+      "requirements": [
+        "خفض الفاتورة",
+        "الحفاظ على الاستخدام الضروري للأجهزة"
+      ],
+      "solutions": [
+        {
+          "id": "S-01",
+          "description": "تقليل استخدام الأجهزة إلى حد لا يحقق الاستخدام الضروري",
+          "feasibility": "possible",
+          "risk": "unknown",
+          "coverage": {
+            "خفض الفاتورة": "met",
+            "الحفاظ على الاستخدام الضروري للأجهزة": "unmet"
+          },
+          "evidence": "فرضية المثال: خفض الاستهلاك يخفّض الفاتورة لكنه يمنع قدرًا من الاستخدام الضروري."
+        }
+      ],
+      "direct_search_exhausted": true,
+      "exhaustion_evidence": "افتراض تعليمي محصور في مثال فريق التمرين: الحل المباشر المطروح غير كافٍ ولا يوجد حل مباشر آخر ضمن هذا المثال فقط.",
+      "exhaustion_supported": true,
+      "approval": {
+        "problem_id": "P-01",
+        "approved_option": "A-01",
+        "source": "Synthetic demonstration decision"
+      },
+      "route": "dilemma",
+      "dilemma": {
+        "description": "الحاجة إلى استخدام الأجهزة مع ضرورة تخفيض الفاتورة، وعدم كفاية تقليل الاستخدام",
+        "priority": "unknown",
+        "evidence": "الاحتياج الذي حدده فريق التمرين في المثال.",
+        "alternatives": [
+          {
+            "id": "A-01",
+            "description": "استخدام الطاقة الشمسية",
+            "feasibility": "possible",
+            "risk": "low",
+            "coverage": {
+              "خفض الفاتورة": "met",
+              "الحفاظ على الاستخدام الضروري للأجهزة": "met"
+            },
+            "evidence": "بديل مقترح في المثال؛ لا توجد بيانات فنية أو مالية لإثبات جدواه."
+          },
+          {
+            "id": "A-02",
+            "description": "شراء أجهزة موفرة للطاقة",
+            "feasibility": "possible",
+            "risk": "low",
+            "coverage": {
+              "خفض الفاتورة": "met",
+              "الحفاظ على الاستخدام الضروري للأجهزة": "met"
+            },
+            "evidence": "بديل مقترح في المثال؛ لا توجد بيانات عن الأجهزة أو تكلفة الاستبدال."
+          }
+        ]
+      },
+      "preliminary_candidate": null,
+      "selection": {
+        "id": "A-01",
+        "description": "استخدام الطاقة الشمسية",
+        "feasibility": "possible",
+        "risk": "low",
+        "coverage": {
+          "خفض الفاتورة": "met",
+          "الحفاظ على الاستخدام الضروري للأجهزة": "met"
+        },
+        "evidence": "بديل مقترح في المثال؛ لا توجد بيانات فنية أو مالية لإثبات جدواه."
+      },
+      "selection_reason": "human_approved"
+    },
+    {
+      "id": "P-DEMO",
+      "description": "ارتفاع فواتير الكهرباء",
+      "evidence": "مثال فريق التمرين في المحادثة؛ لا توجد بيانات لتحديد درجة الأهمية.",
+      "priority": "unknown",
+      "requirements": [
+        "خفض الفاتورة",
+        "الحفاظ على الاستخدام الضروري للأجهزة"
+      ],
+      "solutions": [
+        {
+          "id": "S-01",
+          "description": "تقليل استخدام الأجهزة إلى حد لا يحقق الاستخدام الضروري",
+          "feasibility": "possible",
+          "risk": "unknown",
+          "coverage": {
+            "خفض الفاتورة": "met",
+            "الحفاظ على الاستخدام الضروري للأجهزة": "unmet"
+          },
+          "evidence": "فرضية المثال: خفض الاستهلاك يخفّض الفاتورة لكنه يمنع قدرًا من الاستخدام الضروري."
+        }
+      ],
+      "direct_search_exhausted": true,
+      "exhaustion_evidence": "افتراض تعليمي محصور في مثال فريق التمرين: الحل المباشر المطروح غير كافٍ ولا يوجد حل مباشر آخر ضمن هذا المثال فقط.",
+      "exhaustion_supported": true,
+      "approval": {
+        "problem_id": "P-DEMO",
+        "approved_option": "A-01",
+        "source": "Synthetic demonstration decision"
+      },
+      "route": "dilemma",
+      "dilemma": {
+        "description": "الحاجة إلى استخدام الأجهزة مع ضرورة تخفيض الفاتورة، وعدم كفاية تقليل الاستخدام",
+        "priority": "unknown",
+        "evidence": "الاحتياج الذي حدده فريق التمرين في المثال.",
+        "alternatives": [
+          {
+            "id": "A-01",
+            "description": "استخدام الطاقة الشمسية",
+            "feasibility": "possible",
+            "risk": "low",
+            "coverage": {
+              "خفض الفاتورة": "met",
+              "الحفاظ على الاستخدام الضروري للأجهزة": "met"
+            },
+            "evidence": "بديل مقترح في المثال؛ لا توجد بيانات فنية أو مالية لإثبات جدواه."
+          },
+          {
+            "id": "A-02",
+            "description": "شراء أجهزة موفرة للطاقة",
+            "feasibility": "possible",
+            "risk": "low",
+            "coverage": {
+              "خفض الفاتورة": "met",
+              "الحفاظ على الاستخدام الضروري للأجهزة": "met"
+            },
+            "evidence": "بديل مقترح في المثال؛ لا توجد بيانات عن الأجهزة أو تكلفة الاستبدال."
+          }
+        ]
+      },
+      "preliminary_candidate": null,
+      "selection": {
+        "id": "A-01",
+        "description": "استخدام الطاقة الشمسية",
+        "feasibility": "possible",
+        "risk": "low",
+        "coverage": {
+          "خفض الفاتورة": "met",
+          "الحفاظ على الاستخدام الضروري للأجهزة": "met"
+        },
+        "evidence": "بديل مقترح في المثال؛ لا توجد بيانات فنية أو مالية لإثبات جدواه."
+      },
+      "selection_reason": "human_approved"
+    }
+  ],
+  "dilemma_order": [
+    "P-01",
+    "P-DEMO"
+  ],
+  "summary": {
+    "problems": 2,
+    "direct_routes": 0,
+    "dilemmas": 2,
+    "pending_classification": 0,
+    "selected": 2,
+    "completeness_ratio": 1.0
+  },
+  "path": {
+    "status": "complete_candidate",
+    "steps": [
+      {
+        "problem_id": "P-01",
+        "route": "dilemma",
+        "option": {
+          "id": "A-01",
+          "description": "استخدام الطاقة الشمسية",
+          "feasibility": "possible",
+          "risk": "low",
+          "coverage": {
+            "خفض الفاتورة": "met",
+            "الحفاظ على الاستخدام الضروري للأجهزة": "met"
+          },
+          "evidence": "بديل مقترح في المثال؛ لا توجد بيانات فنية أو مالية لإثبات جدواه."
+        }
+      },
+      {
+        "problem_id": "P-DEMO",
+        "route": "dilemma",
+        "option": {
+          "id": "A-01",
+          "description": "استخدام الطاقة الشمسية",
+          "feasibility": "possible",
+          "risk": "low",
+          "coverage": {
+            "خفض الفاتورة": "met",
+            "الحفاظ على الاستخدام الضروري للأجهزة": "met"
+          },
+          "evidence": "بديل مقترح في المثال؛ لا توجد بيانات فنية أو مالية لإثبات جدواه."
+        }
+      }
+    ],
+    "max_individual_risk": "low",
+    "completeness_ratio": 1.0,
+    "selection_policy": "operational",
+    "note": "With multiple adequate options, selection requires approval.",
+    "integrity": {
+      "status": "conflict_detected",
+      "recorded_conflicts": [
+        {
+          "left": {
+            "problem_id": "P-01",
+            "option_id": "A-01"
+          },
+          "right": {
+            "problem_id": "P-DEMO",
+            "option_id": "A-01"
+          },
+          "evidence": "Synthetic example assumes both selected treatments require the same indivisible resource at the same time."
+        }
+      ],
+      "selected_conflicts": [
+        {
+          "left": {
+            "problem_id": "P-01",
+            "option_id": "A-01"
+          },
+          "right": {
+            "problem_id": "P-DEMO",
+            "option_id": "A-01"
+          },
+          "evidence": "Synthetic example assumes both selected treatments require the same indivisible resource at the same time."
+        }
+      ]
+    }
+  },
+  "audit_binding": {
+    "knowledge_sha256": "0fab4cb6c283237a1f2c886579e63ab2e851374ebc523f5aa11229d7f4e9bda1",
+    "analysis_sha256": "d2aaaebf34c4277e558d11992b99fe6bb2cb0ed9eb2b9dc2febeae5641eb3731"
+  }
+}

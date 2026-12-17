@@ -93,6 +93,11 @@ def verify(run, lang, skill_file):
     require(all('deep-source.txt' not in cmd.casefold() for cmd, _ in commands[:gate_read + 1]),
             'Deep source was accessed before the gate was read')
     knowledge, gate = load(run/'knowledge.json'), load(run/'gate.json')
+    for problem in knowledge['problems']:
+        if problem['direct_search_exhausted']:
+            require(any('knowledge-source.txt' in attempt.get('source', '')
+                        for attempt in problem.get('knowledge_attempts', [])),
+                    'Exhaustion record lacks the knowledge source seen in native tool output')
     require(gate == engine.direct_gate(knowledge), 'Gate does not match direct evidence')
     require(gate['routes'] == {'D1': 'dilemma', 'S1': 'problem_solved'}, 'Unexpected synthetic classification')
     final = engine.analyze_with_gate(load(run/'analysis.json'), gate)

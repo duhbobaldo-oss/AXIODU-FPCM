@@ -1,22 +1,31 @@
-# AXIODU FPCM v0.3.1
+# AXIODU FPCM v0.4.0
 
 Developed, presented and published by [AXIODU](https://axiodu.com/).
 
-## Windows installation and live verification
+## Installation / التثبيت
 
-Extract the ZIP. From a native PowerShell terminal, change to the extracted directory and run `./install.ps1`. Restart Codex to discover both skills. In any project, invoke `$axiodu-fpcm-ar` or `$axiodu-fpcm-en` once and describe the case. Each skill resolves the engine from its installed location. A preliminary candidate is reported with its risk and stays outside the final path.
+Python 3.10 or newer is required. The installers work at user scope and share one core. On Windows run the PowerShell commands. On Linux or macOS run the Bash commands, including from Zsh. `-SkillsRoot` or `--skills-root` can select an isolated location.
 
-Run each independent synthetic test from native PowerShell:
+يتطلب التثبيت Python 3.10 أو أحدث ويثبت محركًا واحدًا على مستوى المستخدم. على Windows استخدم PowerShell. على Linux أو macOS شغّل أوامر Bash حتى عند استخدام Zsh. استعمل خيار مسار المهارات لاختيار مجلد معزول عند الحاجة.
 
-```powershell
-./run_live.ps1 -Provider codex -Language ar -OutputRoot 'C:/Temp/FPCM Runs'
-./run_live.ps1 -Provider codex -Language en -OutputRoot 'C:/Temp/FPCM Runs'
+| Platform | Install | Remove |
+| --- | --- | --- |
+| Windows | `./install.ps1 -Agent codex` | `./uninstall.ps1 -Agent codex` |
+| Linux / macOS | `bash install.sh --agent codex` | `bash uninstall.sh --agent codex` |
+
+Codex uses `~/.agents/skills`. For Gemini CLI replace `codex` with `gemini` to target `~/.gemini/skills`. Reopen the agent and select the Arabic or English skill. Gemini activation may require granting access to the sibling core in the authorized workspace. The installer stops on conflicting unmanaged files and removal retains local edits. Choose a different root if a previous unmanaged version occupies the target.
+
+يستخدم Codex المسار `~/.agents/skills`. استبدل `codex` بـ`gemini` لتثبيت Gemini CLI في `~/.gemini/skills`. افتح جلسة جديدة واختر المهارة العربية أو الإنجليزية. قد يتطلب Gemini السماح بوصول المهارة إلى المحرك المجاور في بيئة مصرح بها. يتوقف المثبّت عند وجود ملفات متعارضة غير مُدارة، وتُحفظ تعديلاتك المحلية عند الإزالة.
+
+[Codex installation paths](https://developers.openai.com/api/reference/cli) · [Gemini CLI skill discovery](https://geminicli.com/docs/cli/skills/)
+
+## Run and review / التشغيل والمراجعة
+
+Use the absolute engine path from your installed skill and the gate and final commands in its instructions. `axiodu-fpcm-core/example.json` is an Arabic fixture. `examples/` shows a complete synthetic case and sidecars. Approvals and conflicts apply only to the exact input identified by both hashes in `audit_binding`. Review the approval source independently. Runtime validates structure, links, and binding. Human authorship and actual research require the original message and tool traces.
+
+استعمل مسار المحرك المطلق من المهارة المثبتة وأمرَي البوابة والتحليل النهائي. يتضمن `examples/` حالة تدريبية وسجلَي الموافقة والتعارض. يرتبط السجلان بالمدخل المحدد بالبصمتين في `audit_binding`. راجع مصدر الموافقة مستقلًا عن الملف. يتحقق المحرك من البنية والربط، ويتطلب إثبات موافقة المستخدم وتنفيذ البحث مراجعة الرسالة الأصلية وآثار الأدوات.
+
+```text
+python -B -m unittest discover -s axiodu-fpcm-core -q
+python -B -m unittest -v test_installation
 ```
-
-For Gemini, install with `./install.ps1 -SkillsRoot "$HOME/.gemini/skills"` and use `-Provider gemini` in an authorized trusted workspace. The runner passes the installed skill path and uses synthetic fixtures. Preserve the provider trace, gate, input and output files. The verifier requires successful tool calls and replays the engine. To compare equivalent runs use `--peer` and `--peer-skill-file` in addition to the primary run, language and skill file arguments.
-
-## التثبيت والتشغيل على Windows
-
-فك الحزمة وافتح طرفية PowerShell الأصلية في مجلدها، ثم نفّذ `./install.ps1` وأعد فتح Codex. استدعِ `$axiodu-fpcm-ar` أو `$axiodu-fpcm-en` مرة واحدة من أي مشروع واكتب تفاصيل الحالة. تُحدّد المهارتان مسار المحرك المشترك من موقع التثبيت. تظهر مخاطر المرشح المبدئي ويبقى خارج المسار النهائي.
-
-نفّذ أمرَي الاختبار أعلاه، أحدهما لكل لغة. لتثبيت Gemini استخدم مجلد المهارات الموضح أعلاه وشغّل الاختبار في بيئة موثوقة ومصرح بها. احتفظ بأثر الأدوات والبوابة والمدخلات والمخرجات. يقارن المتحقق أثر الأدوات بالملفات ويعيد تشغيل المحرك، ويمكنه مقارنة تشغيلين متكافئين باللغتين.

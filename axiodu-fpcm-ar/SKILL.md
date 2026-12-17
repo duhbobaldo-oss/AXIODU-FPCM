@@ -3,7 +3,7 @@ name: axiodu-fpcm-ar
 description: Apply Four-Pillar Crisis Management in Arabic to accumulated project problems using gated direct and deep research.
 ---
 
-# AXIODU FPCM v0.3.1
+# AXIODU FPCM v0.4.0
 
 Developed, presented and published by [AXIODU](https://axiodu.com/)
 
@@ -18,13 +18,19 @@ Developed, presented and published by [AXIODU](https://axiodu.com/)
 
 الخيار الكافي الوحيد مع منافس مجهول يبقى مبدئيًا خارج q. تبقى الخيارات الكافية المتعددة للمقارنة. لا ترجح الأقل مخاطرة تلقائيًا.
 
-```powershell
-$skillsRoot = Split-Path -Parent (Split-Path -Parent $skillFile)
-$engine = Join-Path $skillsRoot "axiodu-fpcm-core/engine.py"
-python -B "$engine" knowledge.json --classify-direct --json-out gate.json
-python -B "$engine" analysis.json --gate gate.json --lang ar --json-out result.json --report report.md
+```text
+python3 -B "<installed absolute engine path>" knowledge.json --classify-direct --json-out gate.json
+python3 -B "<installed absolute engine path>" analysis.json --gate gate.json --lang ar --json-out result.json --report report.md
 ```
 
 K = feasibility ∧ all(requirements met) ∈ {1, 0, ?}  
 D ⇔ exhausted ∧ ∀ direct options K = 0  
 q = selected / problems (null if empty)
+
+استخدم `python` على Windows و`python3` على Linux أو macOS. حدّد مسار المحرك والمخططات من موقع تثبيت المهارة قبل الانتقال إلى مجلد عمل المشروع.
+
+أرفق `knowledge_attempts` لكل مشكلة تدّعي استنفاد البحث قبل تشغيل البوابة. سجّل المصدر والأداة والاستعلام والنتيجة وحدود البحث، ثم حدّد `outcome` و`option_ids`. استخدم `assessed` مع معرّفات الخيارات المفحوصة أو `no_options` مع قائمة فارغة بعد بحث موثق. تظل الحالات ناقصة الدليل قيد التحقق. احتفظ بأثر الأداة الأصلي وقارن به مراجع المصادر عند توفره. يتحقق المحرك من بنية الأدلة واتساقها الداخلي.
+
+أجرِ تحليلًا أوليًا للحصول على `audit_binding`. اطلب قرار المستخدم عند وجود خيارات تحتاج موافقته. مرّر سجل الموافقة الذي قدّمه المستخدم عبر `--approvals approvals.json` بالربط المطابق ومصدر بشري قابل للتتبع. احتفظ بكل الخيارات. يظل المنافس المجهول مانعًا للاعتماد. أعد طلب الموافقة عند تعديل التحليل النهائي. امتنع عن اختلاق قرار أو مصدر.
+
+مرّر التعارضات المثبتة بين المشكلات عبر `--conflicts conflicts.json`. استخدم معرّفات المشكلة والخيار في قائمة المعالجات الفعالة وأرفق الدليل. اشرح أثر التعارض على المسار قبل عرضه للاعتماد. عند غياب تعارض مسجّل بين الخيارات المختارة يظل التوافق غير متحقق منه. يقيس معامل الاكتمال التغطية.

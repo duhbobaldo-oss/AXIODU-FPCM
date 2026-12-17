@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "binding",
+    "approvals"
+  ],
+  "properties": {
+    "binding": {
+      "type": "object",
+      "required": [
+        "knowledge_sha256",
+        "analysis_sha256"
+      ],
+      "properties": {
+        "knowledge_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "analysis_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "problem_id",
+          "approved_option",
+          "source"
+        ],
+        "properties": {
+          "problem_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "approved_option": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+problems,analyze_ms,markdown_ms,direct_gate_ms,final_with_gate_ms
+100,5.527,4.612,4.572,14.495
+1000,58.713,42.893,55.423,133.159
+4000,212.579,123.727,236.906,611.931

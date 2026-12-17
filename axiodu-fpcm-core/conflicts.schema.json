@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "binding",
+    "conflicts"
+  ],
+  "properties": {
+    "binding": {
+      "type": "object",
+      "required": [
+        "knowledge_sha256",
+        "analysis_sha256"
+      ],
+      "properties": {
+        "knowledge_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "analysis_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "left",
+          "right",
+          "evidence"
+        ],
+        "properties": {
+          "left": {
+            "type": "object",
+            "required": [
+              "problem_id",
+              "option_id"
+            ],
+            "properties": {
+              "problem_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "option_id": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "right": {
+            "type": "object",
+            "required": [
+              "problem_id",
+              "option_id"
+            ],
+            "properties": {
+              "problem_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "option_id": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  }
+}

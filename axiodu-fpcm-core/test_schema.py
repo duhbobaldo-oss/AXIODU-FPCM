@@ -28,7 +28,8 @@ class TestSchema(unittest.TestCase):
             with self.subTest(field=field):
                 data = copy.deepcopy(BASE)
                 data['problems'][0][field] = value
-                self.assertFalse(validator.is_valid(data))
+                # Dilemma presence depends on runtime evidence and its option references.
+                self.assertEqual(validator.is_valid(data), field == 'dilemma')
                 with self.assertRaises(ValueError):
                     analyze(data)
         data = copy.deepcopy(BASE)

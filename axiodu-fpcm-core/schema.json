@@ -145,6 +145,58 @@
               "type": "null"
             }
           ]
+        },
+        "knowledge_attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "tool",
+              "query",
+              "finding",
+              "limits",
+              "outcome",
+              "option_ids"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "tool": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "query": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "finding": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "limits": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "outcome": {
+                "enum": [
+                  "assessed",
+                  "no_options"
+                ]
+              },
+              "option_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          },
+          "description": "Structured research evidence. Insufficient attempts leave an otherwise exhausted case pending. The engine checks coverage and references."
         }
       },
       "required": [
@@ -172,51 +224,6 @@
             "properties": {
               "exhaustion_evidence": {
                 "$ref": "#/$defs/text"
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "direct_search_exhausted": {
-                "const": true
-              },
-              "solutions": {
-                "items": {
-                  "anyOf": [
-                    {
-                      "properties": {
-                        "feasibility": {
-                          "const": "impossible"
-                        }
-                      }
-                    },
-                    {
-                      "properties": {
-                        "coverage": {
-                          "not": {
-                            "additionalProperties": {
-                              "not": {
-                                "const": "unmet"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "dilemma"
-            ],
-            "properties": {
-              "dilemma": {
-                "$ref": "#/$defs/dilemma"
               }
             }
           }

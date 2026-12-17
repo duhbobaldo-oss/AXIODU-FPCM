@@ -25,6 +25,8 @@
       ],
       "direct_search_exhausted": true,
       "exhaustion_evidence": "افتراض تعليمي محصور في مثال فريق التمرين: الحل المباشر المطروح غير كافٍ ولا يوجد حل مباشر آخر ضمن هذا المثال فقط.",
+      "exhaustion_supported": true,
+      "approval": null,
       "route": "dilemma",
       "dilemma": {
         "description": "الحاجة إلى استخدام الأجهزة مع ضرورة تخفيض الفاتورة، وعدم كفاية تقليل الاستخدام",
@@ -76,7 +78,16 @@
     "steps": [],
     "max_individual_risk": null,
     "completeness_ratio": 0.0,
-    "selection_policy": "experimental_replay",
-    "note": "Proposed selection policy; not an execution approval or a joint-risk calculation."
+    "selection_policy": "operational",
+    "note": "With multiple adequate options, selection requires approval.",
+    "integrity": {
+      "status": "compatibility_unverified",
+      "recorded_conflicts": [],
+      "selected_conflicts": []
+    }
+  },
+  "audit_binding": {
+    "knowledge_sha256": "bba334128a330e24fea062a79606d23d25a2cd23ed505706844107e56d94bd58",
+    "analysis_sha256": "d4c9feb348dcbee6c90fc1aa897aa0fd5c96d72476659388a5191ecbb01d76c7"
   }
 }

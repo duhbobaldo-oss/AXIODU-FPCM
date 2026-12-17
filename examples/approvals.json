@@ -1,0 +1,18 @@
+{
+  "binding": {
+    "knowledge_sha256": "0fab4cb6c283237a1f2c886579e63ab2e851374ebc523f5aa11229d7f4e9bda1",
+    "analysis_sha256": "d2aaaebf34c4277e558d11992b99fe6bb2cb0ed9eb2b9dc2febeae5641eb3731"
+  },
+  "approvals": [
+    {
+      "problem_id": "P-01",
+      "approved_option": "A-01",
+      "source": "Synthetic demonstration decision"
+    },
+    {
+      "problem_id": "P-DEMO",
+      "approved_option": "A-01",
+      "source": "Synthetic demonstration decision"
+    }
+  ]
+}

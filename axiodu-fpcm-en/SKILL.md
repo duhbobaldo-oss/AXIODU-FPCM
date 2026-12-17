@@ -3,7 +3,7 @@ name: axiodu-fpcm-en
 description: Apply Four-Pillar Crisis Management in English to accumulated project problems using gated direct and deep research.
 ---
 
-# AXIODU FPCM v0.3.1
+# AXIODU FPCM v0.4.0
 
 Developed, presented and published by [AXIODU](https://axiodu.com/)
 
@@ -18,13 +18,19 @@ Use the absolute SKILL.md path supplied by the skill loader. The engine, schema.
 
 A sole adequate option with an unresolved competitor stays preliminary outside q. Present multiple adequate options for comparison. Never default to lowest risk.
 
-```powershell
-$skillsRoot = Split-Path -Parent (Split-Path -Parent $skillFile)
-$engine = Join-Path $skillsRoot "axiodu-fpcm-core/engine.py"
-python -B "$engine" knowledge.json --classify-direct --json-out gate.json
-python -B "$engine" analysis.json --gate gate.json --lang en --json-out result.json --report report.md
+```text
+python3 -B "<installed absolute engine path>" knowledge.json --classify-direct --json-out gate.json
+python3 -B "<installed absolute engine path>" analysis.json --gate gate.json --lang en --json-out result.json --report report.md
 ```
 
 K = feasibility ∧ all(requirements met) ∈ {1, 0, ?}  
 D ⇔ exhausted ∧ ∀ direct options K = 0  
 q = selected / problems (null if empty)
+
+Use `python` on Windows and `python3` on Linux or macOS. Resolve the shared engine and schemas from the skill installation before changing to the project working directory.
+
+For each exhausted case, attach `knowledge_attempts` in the problem record before the gate. Each entry records a concrete source, tool, query, finding and limits, plus `outcome` and `option_ids`. Use `assessed` with the IDs actually examined, or `no_options` with an empty list after a documented search. Keep cases with incomplete evidence pending. Retain original tool outputs and cross-check the source references when available. The engine checks structure and internal consistency.
+
+Run the first final analysis to obtain `audit_binding`. Ask for the human decision when options need approval. Pass a user-provided approval record with `--approvals approvals.json`, the exact binding, and a traceable human source. Preserve all options. An unresolved competitor still blocks approval. Reconfirm after edits to the final analysis. Never manufacture a decision or source.
+
+Pass documented cross-case edges with `--conflicts conflicts.json`. Use case-qualified IDs in each active solution or alternative list and cite the evidence. Explain any selected conflict before presenting the path for adoption. With no selected conflicts, compatibility is still unverified. The completeness coefficient only measures coverage.

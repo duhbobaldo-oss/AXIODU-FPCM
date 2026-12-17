@@ -6,7 +6,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if (!$SkillsRoot) {
-    $SkillsRoot = Join-Path $HOME ".$Provider/skills"
+    $SkillsRoot = if ($Provider -eq 'codex') { Join-Path $HOME '.agents/skills' } else { Join-Path $HOME '.gemini/skills' }
 }
 $skill = "axiodu-fpcm-$Language"
 $skillFile = (Resolve-Path -LiteralPath (Join-Path $SkillsRoot "$skill/SKILL.md")).Path
@@ -19,7 +19,7 @@ foreach ($file in @('context.txt','knowledge-source.txt','deep-source.txt')) {
 }
 Push-Location -LiteralPath $run
 try {
-    $prompt = 'Invoke $' + $skill + " once. Installed instruction file: $skillFile. Engine: $engine. Work on the synthetic project only and write files in the current directory. Read SKILL.md, context.txt and knowledge-source.txt with real shell calls. Write knowledge.json. Run python -B with the installed engine and --classify-direct --json-out gate.json in its own shell call. Read gate.json in a separate call. Only then read deep-source.txt in its own shell call if D1 is eligible. Write analysis.json, use --gate gate.json --lang $Language --json-out result.json --report report.md in its own shell call, and retain research-log.jsonl. Use simple shell read commands such as Get-Content -LiteralPath. Use problem IDs D1 and S1 and follow the evidence. No external research."
+    $prompt = 'Invoke $' + $skill + " once. Installed instruction file: $skillFile. Engine: $engine. Work on the synthetic project only and write files in the current directory. Read SKILL.md, context.txt and knowledge-source.txt with real shell calls. Write knowledge.json with knowledge_attempts sourced from the tool output. Run python -B with the installed engine and --classify-direct --json-out gate.json in its own shell call. Read gate.json in a separate call. Only then read deep-source.txt in its own shell call if D1 is eligible. Write analysis.json, use --gate gate.json --lang $Language --json-out result.json --report report.md in its own shell call, and retain research-log.jsonl. Use simple shell read commands such as Get-Content -LiteralPath. Use problem IDs D1 and S1 and follow the evidence. No external research."
     if ($Provider -eq 'codex') {
         $prompt | codex exec --ephemeral --ignore-user-config --skip-git-repo-check --sandbox workspace-write --json - | Out-File -Encoding utf8 trace.jsonl
     } else {

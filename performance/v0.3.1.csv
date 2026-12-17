@@ -1,0 +1,5 @@
+cases,analysis_ms,gate_validation_ms,approval_validation_ms,conflict_index_ms,report_ms,final_plus_report_ms,peak_python_mib
+100,4.538,6.118,,,3.325,18.068,0.937
+1000,97.656,109.518,,,51.052,216.925,9.316
+4000,237.035,266.371,,,174.899,865.138,37.242
+10000,510.667,800.24,,,374.163,2375.185,93.101
