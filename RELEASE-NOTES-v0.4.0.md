@@ -1,4 +1,4 @@
-# AXIODU FPCM v0.4.0 — Release candidate
+# AXIODU FPCM v0.4.0
 
 Developed, presented and published by AXIODU.
 
@@ -8,4 +8,4 @@ Developed, presented and published by AXIODU.
 - The shared core supports both language skills. PowerShell and Bash installers perform user-level installation and removal.
 - The documentation includes synthetic audit examples and the interactive Graphify snapshot.
 
-This is a development-branch candidate awaiting approval. See [engineering evidence](ENGINEERING-VALIDATION-v0.4.0.md) and [CI](https://github.com/duhbobaldo-oss/AXIODU-FPCM/actions?query=branch%3Adevelopment%2Fv0.4.0).
+[Public release and downloads](https://github.com/duhbobaldo-oss/AXIODU-FPCM/releases/tag/v0.4.0) · [Interactive knowledge graph](https://duhbobaldo-oss.github.io/AXIODU-FPCM/knowledge-graph/) · [Engineering evidence](ENGINEERING-VALIDATION-v0.4.0.md) · [12/12 CI jobs passed](https://github.com/duhbobaldo-oss/AXIODU-FPCM/actions/runs/50005851445). Independent end-to-end agent execution remains unverified.

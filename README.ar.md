@@ -2,7 +2,7 @@
 
 # AXIODU FPCM v0.4.0
 
-[English](README.md) · [AXIODU](https://axiodu.com/)
+[English](README.md) · [AXIODU](https://axiodu.com/) · [تحميل v0.4.0 وبصمة SHA-256](https://github.com/duhbobaldo-oss/AXIODU-FPCM/releases/tag/v0.4.0)
 
 تطوير وتقديم ونشر **AXIODU**.
 
@@ -16,12 +16,12 @@
 
 ![معاينة الرسم الفعلي](assets/knowledge-graph-preview.png)
 
-يضم الرسم ملفات الشفرة والاختبارات والوثائق والمهارات كما استخرجها Graphify. افتح واجهة HTML من نسخة الفرع المحلية. [استكشاف الرسم](docs/knowledge-graph/index.html) · [التقرير المعرفي](knowledge-graph/GRAPH_REPORT.ar.md) · [بيانات الرسم](knowledge-graph/graph.json)
+يضم الرسم ملفات الشفرة والاختبارات والوثائق والمهارات كما استخرجها Graphify. [استكشاف الرسم التفاعلي](https://duhbobaldo-oss.github.io/AXIODU-FPCM/knowledge-graph/) · [نسخة HTML محلية](docs/knowledge-graph/index.html) · [التقرير المعرفي](knowledge-graph/GRAPH_REPORT.ar.md) · [بيانات الرسم](knowledge-graph/graph.json)
 
 ## التحقق والأمثلة
 
 - [النموذج الرياضي](axiodu-fpcm-core/MODEL.md) · [مثال الموافقة والتعارض](examples/README.md).
-- [التحقق الهندسي وقياسات الأداء](ENGINEERING-VALIDATION-v0.4.0.md) · [مصفوفة الأنظمة](https://github.com/duhbobaldo-oss/AXIODU-FPCM/actions?query=branch%3Adevelopment%2Fv0.4.0).
-- نجحت اختبارات Windows والتثبيت المحلي. حالة Linux وmacOS موثقة حسب نتائج تشغيل المصفوفة. يبقى اختبار الوكلاء المستقل من طرف إلى طرف غير مثبت.
+- [التحقق الهندسي وقياسات الأداء](ENGINEERING-VALIDATION-v0.4.0.md) · [مصفوفة الأنظمة](https://github.com/duhbobaldo-oss/AXIODU-FPCM/actions/runs/50005851445).
+- نجحت اختبارات المصفوفة (12 من 12) على Windows وLinux وmacOS مع Python 3.10–3.13، عند الالتزام `df0c7f7`. يبقى اختبار الوكلاء المستقل من طرف إلى طرف غير مثبت.
 
-حقوق المشروع محفوظة لـAXIODU. ترخيص الاستخدام العام لهذه المعاينة قيد الاعتماد.
+حقوق المشروع محفوظة لـAXIODU. لا يمنح هذا الإصدار ترخيصًا مفتوح المصدر.
