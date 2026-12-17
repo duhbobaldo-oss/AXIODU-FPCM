@@ -1,0 +1,60 @@
+{
+  "version": "v0.4.0",
+  "commit": "8d5d9ad40d51e2267e5a2371cc60af54b9ab121e",
+  "tool": "Graphify 0.9.130",
+  "nodes": 331,
+  "edges": 564,
+  "communities": 27,
+  "files_with_nodes": 34,
+  "files_processed": 43,
+  "functions": 120,
+  "classes": 9,
+  "connected_components": 20,
+  "undirected_simple_density": 0.01031767829350911,
+  "provenance": {
+    "EXTRACTED": 560,
+    "INFERRED": 4
+  },
+  "high_degree_nodes": [
+    {
+      "label": "engine.py",
+      "degree": 43
+    },
+    {
+      "label": "analyze()",
+      "degree": 34
+    },
+    {
+      "label": "DecisionsAndEvidence",
+      "degree": 27
+    },
+    {
+      "label": "direct_gate()",
+      "degree": 22
+    },
+    {
+      "label": ".run_analysis()",
+      "degree": 20
+    },
+    {
+      "label": "analyze_with_gate()",
+      "degree": 18
+    },
+    {
+      "label": "TestFPCM",
+      "degree": 17
+    },
+    {
+      "label": "Fixes",
+      "degree": 15
+    },
+    {
+      "label": "knowledge_snapshot()",
+      "degree": 15
+    },
+    {
+      "label": "json",
+      "degree": 15
+    }
+  ]
+}
