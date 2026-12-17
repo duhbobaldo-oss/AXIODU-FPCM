@@ -1,0 +1,82 @@
+{
+  "scope": "مثال افتراضي مستمد من مثال الكهرباء الذي طرحه فريق التمرين، وليس تقييمًا فعليًا لأي منزل أو لجدوى شراء أجهزة محددة.",
+  "problems": [
+    {
+      "id": "P-01",
+      "description": "ارتفاع فواتير الكهرباء",
+      "evidence": "مثال فريق التمرين في المحادثة؛ لا توجد بيانات لتحديد درجة الأهمية.",
+      "priority": "unknown",
+      "requirements": [
+        "خفض الفاتورة",
+        "الحفاظ على الاستخدام الضروري للأجهزة"
+      ],
+      "solutions": [
+        {
+          "id": "S-01",
+          "description": "تقليل استخدام الأجهزة إلى حد لا يحقق الاستخدام الضروري",
+          "feasibility": "possible",
+          "risk": "unknown",
+          "coverage": {
+            "خفض الفاتورة": "met",
+            "الحفاظ على الاستخدام الضروري للأجهزة": "unmet"
+          },
+          "evidence": "فرضية المثال: خفض الاستهلاك يخفّض الفاتورة لكنه يمنع قدرًا من الاستخدام الضروري."
+        }
+      ],
+      "direct_search_exhausted": true,
+      "exhaustion_evidence": "افتراض تعليمي محصور في مثال فريق التمرين: الحل المباشر المطروح غير كافٍ ولا يوجد حل مباشر آخر ضمن هذا المثال فقط.",
+      "route": "dilemma",
+      "dilemma": {
+        "description": "الحاجة إلى استخدام الأجهزة مع ضرورة تخفيض الفاتورة، وعدم كفاية تقليل الاستخدام",
+        "priority": "unknown",
+        "evidence": "الاحتياج الذي حدده فريق التمرين في المثال.",
+        "alternatives": [
+          {
+            "id": "A-01",
+            "description": "استخدام الطاقة الشمسية",
+            "feasibility": "unknown",
+            "risk": "unknown",
+            "coverage": {
+              "خفض الفاتورة": "unknown",
+              "الحفاظ على الاستخدام الضروري للأجهزة": "unknown"
+            },
+            "evidence": "بديل مقترح في المثال؛ لا توجد بيانات فنية أو مالية لإثبات جدواه."
+          },
+          {
+            "id": "A-02",
+            "description": "شراء أجهزة موفرة للطاقة",
+            "feasibility": "unknown",
+            "risk": "unknown",
+            "coverage": {
+              "خفض الفاتورة": "unknown",
+              "الحفاظ على الاستخدام الضروري للأجهزة": "unknown"
+            },
+            "evidence": "بديل مقترح في المثال؛ لا توجد بيانات عن الأجهزة أو تكلفة الاستبدال."
+          }
+        ]
+      },
+      "preliminary_candidate": null,
+      "selection": null,
+      "selection_reason": "no_adequate_option"
+    }
+  ],
+  "dilemma_order": [
+    "P-01"
+  ],
+  "summary": {
+    "problems": 1,
+    "direct_routes": 0,
+    "dilemmas": 1,
+    "pending_classification": 0,
+    "selected": 0,
+    "completeness_ratio": 0.0
+  },
+  "path": {
+    "status": "incomplete",
+    "steps": [],
+    "max_individual_risk": null,
+    "completeness_ratio": 0.0,
+    "selection_policy": "experimental_replay",
+    "note": "Proposed selection policy; not an execution approval or a joint-risk calculation."
+  }
+}
