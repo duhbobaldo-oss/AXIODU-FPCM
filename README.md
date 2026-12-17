@@ -40,14 +40,15 @@ python -B -m unittest -v test_installation
 
 Explore the Graphify snapshot of the code, tests, documentation and agent skills. Open the HTML from the checked-out branch. [Explore locally](docs/knowledge-graph/index.html) · [Graphify report](knowledge-graph/GRAPH_REPORT.md) · [Graph data](knowledge-graph/graph.json)
 
-## Verification status
+## AI Agent Compatibility
 
 | Environment | Evidence |
 | --- | --- |
 | Windows | Native Python and PowerShell tests passed locally |
 | Linux / macOS | See the verification matrix for results on the development commit |
 | Codex | Skill installation and independent session attempts verified. End-to-end agent workflow remains unverified. |
-| Gemini CLI / other agents | End-to-end verification pending |
+| Gemini CLI | **Verified** skill installation and discovery for Arabic and English with Gemini CLI 0.50.0. End-to-end execution remains pending. |
+| Other agents | End-to-end verification pending |
 
 [Engineering validation and performance](ENGINEERING-VALIDATION-v0.4.0.md) · [Release notes](RELEASE-NOTES-v0.4.0.md) · [CI](https://github.com/duhbobaldo-oss/AXIODU-FPCM/actions?query=branch%3Adevelopment%2Fv0.4.0)
 
